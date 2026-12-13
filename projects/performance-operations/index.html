@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance &amp; Operations | Esraa Salah</title>
+<meta name="description" content="A working dashboard on profitability and delivery: profit margin, loss ratio, shipping delay by mode and the customers that drive sales.">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="../dash/dash.css">
+<script>if(location.search.indexOf("poster")>-1)document.documentElement.className="poster";</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="../../index.html">Esraa Salah</a><a href="../../index.html#projects">All projects</a></div></header>
+<main class="wrap">
+ <span class="eyebrow">Project</span>
+ <h1>Performance &amp; Operations</h1>
+ <p class="lead">The second page of the same Super Store report, on profitability and delivery: how much of the revenue turns into profit, how long orders take to arrive, and which customers matter most. Live below: change the region or the year and everything recalculates.</p>
+ <div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX</span></div>
+
+ <div class="dash">
+  <h3 class="dtitle">Performance and operations, live</h3>
+  <p class="dsub">9,994 order lines, 3 Jan 2016 to 30 Dec 2019.</p>
+  <div class="controls">
+   <label class="dl" for="rg">Region</label>
+   <select id="rg"></select>
+   <label class="dl">Year</label>
+   <span class="seg" id="yrseg"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card"><h4>Sales by profitability status</h4><p class="csub">Sales from orders that made a profit, and from those that lost money.</p><div id="c1"></div></div>
+   <div class="card"><h4>Top 10 customers by sales</h4><p class="csub">Who the revenue depends on.</p><div id="c2"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h4>Orders by shipping duration</h4><p class="csub">Order lines by days from order to ship.</p><div id="c3"></div></div>
+   <div class="card"><h4>Average shipping delay by ship mode</h4><p class="csub">Days, averaged across order lines.</p><div id="c4"></div></div>
+  </div>
+  <p class="dnote">Recalculated from the report's Orders table with the report's measures (profit margin, loss ratio, average shipping delay, distinct order count). The original treemap sized ship modes by the sum of shipping delay; this page shows the average, which is what its title says.</p>
+ </div>
+
+ <section>
+  <h2>What this dashboard answers</h2>
+  <ul>
+   <li><b>How much of the business is profitable?</b> About four fifths of sales come from profitable order lines; the rest lose money.</li>
+   <li><b>How long do orders take?</b> Most order lines take three days or more between order and ship.</li>
+   <li><b>Which ship mode is slowest?</b> Standard Class averages five days, First Class just over two, Same Day almost none.</li>
+   <li><b>Who are the top customers?</b> A ranked list led by Sean Miller.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Inside the report</h2>
+  <ul>
+   <li><b>KPI cards.</b> Profit margin, loss ratio, average shipping delay and year-over-year sales growth.</li>
+   <li><b>Charts.</b> Profitability split, ship-mode delay, top 10 customers and order counts by shipping duration.</li>
+   <li><b>Slicers.</b> Region and order date, shared with the Sales Overview page.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Project file</h2>
+  <div class="file">
+   <a class="btn" href="../../files/super-store.pbix" download>Download the Power BI file (.pbix)</a>
+   <p class="note">One file for both pages of the report. Open it in Power BI Desktop to use the slicers and the model behind the measures.</p>
+  </div>
+ </section>
+
+ <nav class="pn"><a href="../sales-overview/index.html">&larr; Sales Overview</a><a href="../titanic/index.html">Titanic Dashboard &rarr;</a></nav>
+</main>
+<footer>Esraa Salah &middot; <a href="mailto:es525126@gmail.com">es525126@gmail.com</a></footer>
+<script src="data.js"></script>
+<script src="../dash/dash.js"></script>
+<script>
+(function(){
+  var st={region:'All',year:'All'};
+  var sel=document.getElementById('rg');
+  STORE.regions.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r==='All'?'All regions':r;sel.appendChild(o);});
+  sel.onchange=function(){st.region=this.value;render();};
+  var seg=document.getElementById('yrseg');
+  ['All'].concat(STORE.years).forEach(function(y){
+    var b=document.createElement('button'); b.textContent=(y==='All'?'All years':y); if(y==='All') b.className='on';
+    b.onclick=function(){st.year=y;[].forEach.call(seg.children,function(x){x.className='';});b.className='on';render();};
+    seg.appendChild(b);
+  });
+  function key(){return st.region+'|'+st.year;}
+  function kpi(label,val,sub){var d=document.createElement('div');d.className='kpi';
+    d.innerHTML='<small>'+label+'</small><b>'+val+'</b>'+(sub?'<span>'+sub+'</span>':'');document.getElementById('kpis').appendChild(d);}
+  function render(){
+    var k=STORE.k[key()]||STORE.k['All|All'];
+    document.getElementById('kpis').innerHTML='';
+    kpi('Profit margin',D.pct(k.margin),D.money(k.profit)+' profit');
+    kpi('Loss ratio',D.pct(k.loss),'profit from loss-making lines over sales');
+    kpi('Average shipping delay',D.fmtNum(k.delay,2)+' days','order date to ship date');
+    kpi('Orders',D.fmtNum(k.orders,0),'latest year vs previous: '+(k.yoy===null?'–':D.pct(k.yoy)));
+    var pc=STORE.profitCat[key()], colors={'Profitable':'#2E7D32','Unprofitable':'#C62828'};
+    D.donut('c1',pc.map(function(p){return {label:p[0],value:p[1],color:colors[p[0]]||'#7c5cd6'};}),{valueFmt:D.money,h:250});
+    D.hbar('c2',STORE.customers[key()].map(function(p){return {label:p[0],value:p[1]};}),{valueFmt:D.money,rowH:22,padL:140});
+    var du=STORE.duration[key()].map(function(p){return {label:p[0].replace(/^\d\.\s*/,''),value:p[1],color:'#7c5cd6'};});
+    D.hbar('c3',du,{valueFmt:function(v){return D.fmtNum(v,0);},rowH:28,padL:110});
+    var sm=STORE.shipMode[key()].slice().sort(function(a,b){return b[1]-a[1];}).map(function(p){return {label:p[0],value:p[1],color:'#c58bf2'};});
+    D.hbar('c4',sm,{valueFmt:function(v){return D.fmtNum(v,2)+' d';},rowH:28,padL:130});
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Overview | Esraa Salah</title>
+<meta name="description" content="A working sales dashboard over four years of Super Store orders: products, salespeople, categories and the annual trend.">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="../dash/dash.css">
+<script>if(location.search.indexOf("poster")>-1)document.documentElement.className="poster";</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="../../index.html">Esraa Salah</a><a href="../../index.html#projects">All projects</a></div></header>
+<main class="wrap">
+ <span class="eyebrow">Project</span>
+ <h1>Sales Overview</h1>
+ <p class="lead">Four years of Super Store orders in one page: where the revenue comes from, which products and salespeople carry it, and how sales moved year by year. The dashboard below is live: pick a region or a year and every number recalculates.</p>
+ <div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">DAX</span></div>
+
+ <div class="dash">
+  <h3 class="dtitle">Sales overview, live</h3>
+  <p class="dsub">9,994 order lines, 3 Jan 2016 to 30 Dec 2019.</p>
+  <div class="controls">
+   <label class="dl" for="rg">Region</label>
+   <select id="rg"></select>
+   <label class="dl">Year</label>
+   <span class="seg" id="yrseg"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card"><h4>Top 10 products by sales</h4><p class="csub">The products that bring in the most revenue.</p><div id="c1"></div></div>
+   <div class="card"><h4>Sales by salesperson</h4><p class="csub">Each salesperson owns one region.</p><div id="c2"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h4>Annual sales trend</h4><p class="csub">Sales per year for the region selected.</p><div id="c3"></div></div>
+   <div class="card"><h4>Sales by category</h4><p class="csub">Share of sales across the three categories.</p><div id="c4"></div></div>
+  </div>
+  <p class="dnote">Recalculated from the report's Orders table with the report's own measures (SUM of sales and profit, distinct order count, top city by sales), so the totals match the Power BI file.</p>
+ </div>
+
+ <section>
+  <h2>What this dashboard answers</h2>
+  <ul>
+   <li><b>Which products earn the most?</b> The top 10 products ranked by sales.</li>
+   <li><b>Who sells the most?</b> Sales per salesperson: Anna Andreadi leads, with Chuck Magee, Kelly Williams and Cassandra Brandow behind her.</li>
+   <li><b>Is the business growing?</b> The annual trend climbs from 2016 to 2019, with the steepest jump in the last year.</li>
+   <li><b>Which category carries the business?</b> Technology, Office Supplies and Furniture sit close to an even split.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Inside the report</h2>
+  <ul>
+   <li><b>KPI cards.</b> Total sales, total profit, order count and the top city by sales.</li>
+   <li><b>Charts.</b> Top 10 products, sales by salesperson, annual sales trend and a category donut.</li>
+   <li><b>Slicers.</b> Region and order date, the same two controls rebuilt above.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Project file</h2>
+  <div class="file">
+   <a class="btn" href="../../files/super-store.pbix" download>Download the Power BI file (.pbix)</a>
+   <p class="note">The same file holds both pages of the report: Sales Overview and Performance &amp; Operations. It opens in Power BI Desktop.</p>
+  </div>
+ </section>
+
+ <nav class="pn"><span class="empty">This is the first project</span><a href="../performance-operations/index.html">Performance &amp; Operations &rarr;</a></nav>
+</main>
+<footer>Esraa Salah &middot; <a href="mailto:es525126@gmail.com">es525126@gmail.com</a></footer>
+<script src="data.js"></script>
+<script src="../dash/dash.js"></script>
+<script>
+(function(){
+  var st={region:'All',year:'All'};
+  var sel=document.getElementById('rg');
+  STORE.regions.forEach(function(r){var o=document.createElement('option');o.value=r;o.textContent=r==='All'?'All regions':r;sel.appendChild(o);});
+  sel.onchange=function(){st.region=this.value;render();};
+  var seg=document.getElementById('yrseg');
+  ['All'].concat(STORE.years).forEach(function(y){
+    var b=document.createElement('button'); b.textContent=(y==='All'?'All years':y); if(y==='All') b.className='on';
+    b.onclick=function(){st.year=y;[].forEach.call(seg.children,function(x){x.className='';});b.className='on';render();};
+    seg.appendChild(b);
+  });
+  function key(){return st.region+'|'+st.year;}
+  function kpi(label,val,sub){
+    var d=document.createElement('div');d.className='kpi';
+    d.innerHTML='<small>'+label+'</small><b>'+val+'</b>'+(sub?'<span>'+sub+'</span>':'');
+    document.getElementById('kpis').appendChild(d);
+  }
+  function render(){
+    var k=STORE.k[key()]||STORE.k['All|All'];
+    document.getElementById('kpis').innerHTML='';
+    kpi('Total sales',D.money(k.sales),st.year==='All'?'2016 to 2019':('year '+st.year));
+    kpi('Total profit',D.money(k.profit),'margin '+D.pct(k.margin));
+    kpi('Orders',D.fmtNum(k.orders,0),D.fmtNum(k.rows,0)+' order lines');
+    kpi('Top city by sales',k.city,'');
+    D.hbar('c1',STORE.products[key()].map(function(p){return {label:p[0],value:p[1]};}),{valueFmt:D.money,rowH:22,padL:150});
+    D.hbar('c2',STORE.peopleSales[key()].map(function(p){return {label:p[0],value:p[1]};}),{valueFmt:D.money,rowH:28,padL:130,color:'#c58bf2'});
+    D.line('c3',STORE.trend[st.region].map(function(d){return d[0];}),[{name:'Sales',color:'#7c5cd6',values:STORE.trend[st.region].map(function(d){return d[1];})}],{valueFmt:D.money,area:true,h:230});
+    var cols=['#7c5cd6','#c58bf2','#e0b7f8'];
+    D.donut('c4',STORE.cats[key()].map(function(c,i){return {label:c[0],value:c[1],color:cols[i%3]};}),{valueFmt:D.money,h:250});
+  }
+  render();
+})();
+</script>
+</body>
+</html>

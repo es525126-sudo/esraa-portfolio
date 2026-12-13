@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel BOP &amp; Global FDI | Esraa Salah</title>
+<meta name="description" content="A working dashboard on travel balance and global FDI: 20 countries, 2022 to 2024, rebuilt from the Power BI report.">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="../dash/dash.css">
+<script>if(location.search.indexOf("poster")>-1)document.documentElement.className="poster";</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="../../index.html">Esraa Salah</a><a href="../../index.html#projects">All projects</a></div></header>
+<main class="wrap">
+ <span class="eyebrow">Project</span>
+ <h1>Travel BOP &amp; Global FDI</h1>
+ <p class="lead">My page of the DEPI final project, as a working dashboard: travel receipts and spending for 20 countries across 2022 to 2024, set against global FDI by sector. It runs on the same tables and the same measure logic as the Power BI report.</p>
+ <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data modelling</span><span class="chip">Power Query</span></div>
+
+ <div class="dash">
+  <h3 class="dtitle">Travel balance &amp; FDI, live</h3>
+  <p class="dsub">Use the controls: every number and chart below recalculates.</p>
+  <div class="controls">
+   <label class="dl" for="ctry">Country</label>
+   <select id="ctry"><option value="all">All countries</option></select>
+   <label class="dl">Year</label>
+   <span class="seg" id="yrseg"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card"><h4>Who spends abroad more than tourists bring in?</h4><p class="csub">Top 10 countries by travel spending, with what they earn from visitors.</p><div id="c1"></div><div class="legend"><span><i style="background:#c58bf2"></i>Travel receipts</span><span><i style="background:#7c5cd6"></i>Travel expenditure</span></div></div>
+   <div class="card"><h4>How far is each country from break-even?</h4><p class="csub">Coverage ratio: receipts divided by spending. 1.0 is break-even.</p><div id="c2"></div><div class="legend"><span><i style="background:#2E7D32"></i>Surplus (1.0 or more)</span><span><i style="background:#C62828"></i>Deficit (below 1.0)</span></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h4>Does a travel deficit affect FDI?</h4><p class="csub">Net travel balance against inward FDI, one dot per country.</p><div id="c3"></div><div class="legend"><span><i style="background:#2E7D32"></i>Surplus</span><span><i style="background:#C62828"></i>Deficit</span></div></div>
+   <div class="card"><h4>FDI by sector, 2022 to 2024</h4><p class="csub">Inward FDI per sector over the three years in the data.</p><div id="c4"></div><div class="legend" id="c4legend"></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h4>Country scorecard: travel balance and FDI</h4><p class="csub">All figures in USD millions unless stated.</p><div id="tbl"></div></div>
+  <p class="dnote">Recalculated from the report's own tables with the report's measures (SUM, DIVIDE, surplus and deficit counts), so the totals match the Power BI file. The country and year controls replace the report's country slicer and add a year filter; the FDI trend keeps all three years because the report shows the full period.</p>
+ </div>
+
+ <section>
+  <h2>What this dashboard answers</h2>
+  <ul>
+   <li><b>Who spends more than they earn from visitors?</b> The top 10 by spending, with receipts next to it, so the gap is visible country by country.</li>
+   <li><b>How far from break-even is each country?</b> A coverage ratio per country, coloured at the 1.0 line.</li>
+   <li><b>Does a deficit come with weaker FDI?</b> Net travel balance against inward FDI for the countries that have both series.</li>
+   <li><b>Where does FDI go?</b> Inward FDI by sector across 2022 to 2024.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Inside the report</h2>
+  <ul>
+   <li><b>Team file, five pages.</b> Home, Executive Overview, Travel BOP &amp; Global FDI (my page, rebuilt above), WorkForce &amp; Social Economic, and UNESCO Heritage &amp; Sustainability.</li>
+   <li><b>My page.</b> Four KPI cards, a deficit-country bar chart, the FDI trend by sector, a surplus/deficit scatter against FDI, a coverage-ratio chart and a country scorecard table.</li>
+   <li><b>Model.</b> Star schema: DIM_Country, DIM_Time, DIM_Sector with two fact tables, FACT_Travel_BOP (20 countries x 3 years) and FACT_Global_FDI (9 countries x 6 sectors x 3 years).</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Project file</h2>
+  <div class="file">
+   <a class="btn" href="../../files/travel-bop-fdi.pbix" download>Download the Power BI file (.pbix)</a>
+   <p class="note">The whole team report, about 19 MB. It opens in Power BI Desktop. The page rebuilt above is "Travel BOD &amp; Global FDI".</p>
+  </div>
+ </section>
+
+ <nav class="pn"><a href="../global-health/index.html">&larr; Global Health Dynamics</a><span class="empty">This is the last project</span></nav>
+</main>
+<footer>Esraa Salah &middot; <a href="mailto:es525126@gmail.com">es525126@gmail.com</a></footer>
+<script src="data.js"></script>
+<script src="../dash/dash.js"></script>
+<script>
+(function(){
+  var C={},S={};
+  TRAVEL.countries.forEach(function(c){C[c[0]]=c[1];});
+  TRAVEL.sectors.forEach(function(s){S[s[0]]=s[1];});
+  var st={country:'all',year:'all'};
+  var sel=document.getElementById('ctry');
+  TRAVEL.countries.filter(function(c){return TRAVEL.bop.some(function(r){return r[0]===c[0];});})
+    .sort(function(a,b){return a[1].localeCompare(b[1]);})
+    .forEach(function(c){var o=document.createElement('option');o.value=c[0];o.textContent=c[1];sel.appendChild(o);});
+  sel.onchange=function(){st.country=this.value;render();};
+  var seg=document.getElementById('yrseg');
+  var years=['all'].concat(TRAVEL.years);
+  years.forEach(function(y){
+    var b=document.createElement('button'); b.textContent = y==='all'?'All years':y;
+    if(y===st.year) b.className='on';
+    b.onclick=function(){st.year=y;[].forEach.call(seg.children,function(x){x.className='';});b.className='on';render();};
+    seg.appendChild(b);
+  });
+  function bop(){return TRAVEL.bop.filter(function(r){return (st.country==='all'||r[0]===+st.country)&&(st.year==='all'||r[1]===+st.year);});}
+  function fdi(){return TRAVEL.fdi.filter(function(r){return (st.country==='all'||r[0]===+st.country)&&(st.year==='all'||r[2]===+st.year);});}
+  function sum(a,f){return a.reduce(function(s,r){return s+f(r);},0);}
+  function byCountry(rows,key){
+    var m={}; rows.forEach(function(r){m[r[0]]=(m[r[0]]||0)+key(r);}); return m;
+  }
+  function kpi(el,label,val,sub){
+    var d=document.createElement('div'); d.className='kpi';
+    d.innerHTML='<small>'+label+'</small><b>'+val+'</b>'+(sub?'<span>'+sub+'</span>':'');
+    document.getElementById(el).appendChild(d);
+  }
+  function render(){
+    var b=bop(), f=fdi();
+    var rec=sum(b,function(r){return r[2];}), exp=sum(b,function(r){return r[3];}), net=sum(b,function(r){return r[4];});
+    var inw=sum(f,function(r){return r[3];}), out=sum(f,function(r){return r[4];});
+    var recBy=byCountry(b,function(r){return r[2];}), expBy=byCountry(b,function(r){return r[3];});
+    var sur=0,def=0; Object.keys(recBy).forEach(function(k){ var n=recBy[k]-expBy[k]; if(n>=0)sur++; else def++; });
+    document.getElementById('kpis').innerHTML='';
+    kpi('kpis','Travel receipts',D.moneyM(rec),'what visitors spend');
+    kpi('kpis','Travel expenditure',D.moneyM(exp),'what residents spend abroad');
+    kpi('kpis','Net travel balance',D.moneyM(net),sur+' surplus · '+def+' deficit');
+    kpi('kpis','Inward FDI',D.moneyM(inw),'net '+D.moneyM(inw-out));
+
+    var top=Object.keys(expBy).map(function(k){return {id:k,label:C[k],exp:expBy[k],rec:recBy[k]||0};})
+      .sort(function(a,b2){return b2.exp-a.exp;}).slice(0,10)
+      .map(function(d){return {label:d.label,values:[d.rec,d.exp]};});
+    D.groupedHBar('c1',top,[{name:'Receipts',color:'#c58bf2'},{name:'Expenditure',color:'#7c5cd6'}],{valueFmt:D.tick});
+
+    var cov=Object.keys(recBy).map(function(k){ var e=expBy[k]||0; var v=e?recBy[k]/e:null;
+        return {label:C[k],value:v===null?0:v,color:(v!==null&&v>=1)?'#2E7D32':'#C62828'}; })
+      .sort(function(a,b2){return b2.value-a.value;});
+    D.hbar('c2',cov,{valueFmt:function(v){return D.fmtNum(v,2)+'x';},rowH:20});
+
+    var inwBy=byCountry(f,function(r){return r[3];});
+    var pts=Object.keys(inwBy).map(function(k){
+      var n=(recBy[k]||0)-(expBy[k]||0);
+      return {x:n,y:inwBy[k],label:C[k],color:n>=0?'#2E7D32':'#C62828'};
+    });
+    D.scatter('c3',pts,{xLabel:'Net travel balance (USD m)',yLabel:'Inward FDI (USD m)',xFmt:D.tick,yFmt:D.tick,zeroX:0,h:280,
+      tip:function(p){return 'net '+D.moneyM(p.x)+', FDI '+D.moneyM(p.y);}});
+
+    var cols=['#7c5cd6','#c58bf2','#9a6fe0','#b98cf0','#5b3fa8','#d9b6f7'];
+    var series=TRAVEL.sectors.map(function(s,i){
+      var vals=TRAVEL.years.map(function(y){
+        return sum(TRAVEL.fdi.filter(function(r){return r[0]!==undefined && r[1]===s[0]&&r[2]===y&&(st.country==='all'||r[0]===+st.country);}),function(r){return r[3];});
+      });
+      return {name:s[1],color:cols[i%cols.length],values:vals};
+    }).filter(function(s){return s.values.some(function(v){return v>0;});});
+    D.line('c4',TRAVEL.years.map(String),series,{valueFmt:D.tick,h:250});
+    document.getElementById('c4legend').innerHTML=series.map(function(s){return '<span><i style="background:'+s.color+'"></i>'+s.name+'</span>';}).join('');
+
+    var rows=Object.keys(recBy).map(function(k){
+      var r=recBy[k],e=expBy[k]||0,n=r-e,i2=inwBy[k]||0;
+      var o2=sum(f.filter(function(x){return x[0]===+k;}),function(x){return x[4];});
+      return {country:C[k],rec:r,exp:e,net:n,cov:e?r/e:null,fdi:i2,netfdi:i2-o2};
+    }).sort(function(a,b2){return b2.net-a.net;});
+    D.table('tbl',[
+      {key:'country',label:'Country'},
+      {key:'rec',label:'Receipts',num:true,fmt:function(v){return D.fmtNum(v,0);}},
+      {key:'exp',label:'Expenditure',num:true,fmt:function(v){return D.fmtNum(v,0);}},
+      {key:'net',label:'Net balance',num:true,fmt:function(v){return D.fmtNum(v,0);},cls:function(r){return r.net>=0?'pos':'neg';}},
+      {key:'cov',label:'Coverage',num:true,fmt:function(v){return v===null?'–':D.fmtNum(v,2)+'x';}},
+      {key:'fdi',label:'Inward FDI',num:true,fmt:function(v){return v?D.fmtNum(v,0):'–';}},
+      {key:'netfdi',label:'Net FDI',num:true,fmt:function(v){return v?D.fmtNum(v,0):'–';}}
+    ],rows,{foot:'Source: the report\'s FACT_Travel_BOP and FACT_Global_FDI. FDI covers 9 of the 20 countries, so blank cells mean no FDI series for that country.'});
+  }
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global Health Dynamics | Esraa Salah</title>
+<meta name="description" content="A working dashboard on world health and economy: life expectancy, birth and death rates, infant mortality and HIV prevalence against GDP per capita.">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="../dash/dash.css">
+<script>if(location.search.indexOf("poster")>-1)document.documentElement.className="poster";</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="home" href="../../index.html">Esraa Salah</a><a href="../../index.html#projects">All projects</a></div></header>
+<main class="wrap">
+ <span class="eyebrow">Project</span>
+ <h1>Global Health Dynamics</h1>
+ <p class="lead">World health against the economy: life expectancy, birth and death rates, infant mortality and HIV prevalence for 263 countries, next to GDP per capita and development level. The health page of the report is rebuilt below and works: filter by region, development level or life-expectancy range.</p>
+ <div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">Data modelling</span></div>
+
+ <div class="dash">
+  <h3 class="dtitle">Health and information analysis, live</h3>
+  <p class="dsub">263 countries. Averages are across countries, as in the report.</p>
+  <div class="controls">
+   <label class="dl" for="rg">Region</label>
+   <select id="rg"><option value="all">All regions</option></select>
+   <label class="dl" for="dv">Development</label>
+   <select id="dv"><option value="all">All levels</option></select>
+   <label class="dl" for="lr">Life expectancy</label>
+   <select id="lr">
+    <option value="all">Any</option>
+    <option value="0-60">under 60</option>
+    <option value="60-70">60 to 70</option>
+    <option value="70-80">70 to 80</option>
+    <option value="80-999">80 and over</option>
+   </select>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+   <div class="card"><h4>Where do people live longest?</h4><p class="csub">Top 10 countries by life expectancy.</p><div id="c1"></div></div>
+   <div class="card"><h4>Where is infant mortality highest?</h4><p class="csub">Top 10 countries by infant deaths per 1,000 live births.</p><div id="c2"></div></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+   <div class="card"><h4>Birth rate against death rate, by region</h4><p class="csub">Average births and deaths per 1,000 people.</p><div id="c3"></div><div class="legend"><span><i style="background:#7c5cd6"></i>Birth rate</span><span><i style="background:#C62828"></i>Death rate</span></div></div>
+   <div class="card"><h4>GDP per capita against life expectancy</h4><p class="csub">One dot per country, coloured by development level.</p><div id="c4"></div><div class="legend"><span><i style="background:#7c5cd6"></i>Developed</span><span><i style="background:#c58bf2"></i>Developing</span><span><i style="background:#C62828"></i>Underdeveloped</span></div></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h4>Regional and country health, economic view</h4><p class="csub">Averages per region and development level.</p><div id="tbl"></div></div>
+  <p class="dnote">Recalculated from the report's country table with the report's measures (averages across countries). The Power BI map and decomposition tree are replaced here by ranked bars, which carry the same numbers in a form that works without a map service.</p>
+ </div>
+
+ <section>
+  <h2>What this dashboard answers</h2>
+  <ul>
+   <li><b>Where do people live longest?</b> The top 10 countries by life expectancy, and the 10 with the highest infant mortality.</li>
+   <li><b>Does income track with health?</b> GDP per capita against life expectancy, split by development level.</li>
+   <li><b>How do births and deaths compare by region?</b> Africa shows the widest gap, 31 births against 13 deaths per 1,000 people.</li>
+   <li><b>What changes with development level?</b> Filter the page and the averages move.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Inside the report</h2>
+  <ul>
+   <li><b>Four pages.</b> Home, Executive Analysis, Health &amp; Information Analysis (rebuilt above) and Economic Performance Analysis.</li>
+   <li><b>Slicers.</b> Country, region, development level and a life-expectancy range, rebuilt above as region, development and range controls.</li>
+   <li><b>Economic side.</b> GDP, growth, inflation and current account balances sit on the executive and economic pages of the report.</li>
+  </ul>
+ </section>
+
+ <section>
+  <h2>Project file</h2>
+  <div class="file">
+   <a class="btn" href="../../files/global-health-dynamics.pbix" download>Download the Power BI file (.pbix)</a>
+   <p class="note">The full four-page report, about 15 MB. It opens in Power BI Desktop, where the slicers and drill-downs are live.</p>
+  </div>
+ </section>
+
+ <nav class="pn"><a href="../titanic/index.html">&larr; Titanic Dashboard</a><a href="../travel-bop/index.html">Travel BOP &amp; Global FDI &rarr;</a></nav>
+</main>
+<footer>Esraa Salah &middot; <a href="mailto:es525126@gmail.com">es525126@gmail.com</a></footer>
+<script src="data.js"></script>
+<script src="../dash/dash.js"></script>
+<script>
+(function(){
+  var R=HEALTH.rows, st={r:'all',d:'all',lr:'all'};
+  var regs={}, devs={};
+  R.forEach(function(r){ if(r[1]) regs[r[1]]=1; if(r[2]) devs[r[2]]=1; });
+  var rs=document.getElementById('rg');
+  Object.keys(regs).sort().forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;rs.appendChild(o);});
+  rs.onchange=function(){st.r=this.value;render();};
+  var ds=document.getElementById('dv');
+  ['Developed','Developing','Underdeveloped'].filter(function(x){return devs[x];}).forEach(function(x){var o=document.createElement('option');o.value=x;o.textContent=x;ds.appendChild(o);});
+  ds.onchange=function(){st.d=this.value;render();};
+  document.getElementById('lr').onchange=function(){st.lr=this.value;render();};
+  function rows(){
+    return R.filter(function(r){
+      if(st.r!=='all'&&r[1]!==st.r) return false;
+      if(st.d!=='all'&&r[2]!==st.d) return false;
+      if(st.lr!=='all'){var p=st.lr.split('-'); if(r[3]<+p[0]||r[3]>=+p[1]) return false;}
+      return true;
+    });
+  }
+  function avg(a,f){ if(!a.length) return 0; return a.reduce(function(s,r){return s+(f(r)||0);},0)/a.length; }
+  function kpi(label,val,sub){var d=document.createElement('div');d.className='kpi';
+    d.innerHTML='<small>'+label+'</small><b>'+val+'</b>'+(sub?'<span>'+sub+'</span>':'');document.getElementById('kpis').appendChild(d);}
+  function render(){
+    var a=rows();
+    document.getElementById('kpis').innerHTML='';
+    kpi('Average life expectancy',D.fmtNum(avg(a,function(r){return r[3];}),2)+' yrs',a.length+' countries');
+    kpi('Average birth rate',D.fmtNum(avg(a,function(r){return r[5];}),2),'per 1,000 people');
+    kpi('Average death rate',D.fmtNum(avg(a,function(r){return r[6];}),2),'per 1,000 people');
+    kpi('Average infant mortality',D.fmtNum(avg(a,function(r){return r[4];}),2),'per 1,000 live births');
+    kpi('Adult HIV prevalence',D.fmtNum(avg(a,function(r){return r[7];}),2)+'%','adults');
+    kpi('Mobile subscriptions',D.fmtNum(avg(a,function(r){return r[8];})/1e6,2)+'M','average per country');
+    D.hbar('c1',a.slice().sort(function(x,y){return y[3]-x[3];}).slice(0,10).map(function(r){return {label:r[0],value:r[3],color:'#7c5cd6'};}),
+      {valueFmt:function(v){return D.fmtNum(v,1)+' yrs';},rowH:22,padL:130});
+    D.hbar('c2',a.slice().sort(function(x,y){return y[4]-x[4];}).slice(0,10).map(function(r){return {label:r[0],value:r[4],color:'#C62828'};}),
+      {valueFmt:function(v){return D.fmtNum(v,1);},rowH:22,padL:130});
+    var regList={}; a.forEach(function(r){ if(!r[1])return; (regList[r[1]]=regList[r[1]]||[]).push(r); });
+    var order=Object.keys(regList).sort();
+    D.cols('c3',order,[
+      {name:'Birth',color:'#7c5cd6',values:order.map(function(k2){return avg(regList[k2],function(r){return r[5];});})},
+      {name:'Death',color:'#C62828',values:order.map(function(k2){return avg(regList[k2],function(r){return r[6];});})}
+    ],{valueFmt:function(v){return D.fmtNum(v,0);},h:260});
+    var cc={'Developed':'#7c5cd6','Developing':'#c58bf2','Underdeveloped':'#C62828'};
+    D.scatter('c4',a.filter(function(r){return r[9]&&r[9]>0;}).map(function(r){
+      return {x:r[9],y:r[3],label:r[0],color:cc[r[2]]||'#7c5cd6',r:3};
+    }),{xLabel:'GDP per capita (USD)',yLabel:'Life expectancy (years)',xFmt:function(v){return '$'+D.tick(v);},yFmt:function(v){return D.fmtNum(v,0);},h:280,
+      tip:function(p){return 'GDP '+D.money(p.x)+', '+D.fmtNum(p.y,1)+' years';}});
+    var groups={};
+    a.forEach(function(r){ var k2=(r[1]||'–')+' · '+(r[2]||'–'); (groups[k2]=groups[k2]||[]).push(r); });
+    var trows=Object.keys(groups).sort().map(function(k2){
+      var g=groups[k2];
+      return {g:k2,n:g.length,gdp:avg(g,function(r){return r[9];}),le:avg(g,function(r){return r[3];}),
+              im:avg(g,function(r){return r[4];}),br:avg(g,function(r){return r[5];})};
+    });
+    D.table('tbl',[
+      {key:'g',label:'Region · development'},
+      {key:'n',label:'Countries',num:true},
+      {key:'gdp',label:'GDP per capita',num:true,fmt:function(v){return D.money(v);}},
+      {key:'le',label:'Life expectancy',num:true,fmt:function(v){return D.fmtNum(v,2);}},
+      {key:'br',label:'Birth rate',num:true,fmt:function(v){return D.fmtNum(v,2);}},
+      {key:'im',label:'Infant mortality',num:true,fmt:function(v){return D.fmtNum(v,2);}}
+    ],trows,{foot:'Source: the report\'s country table. Averages are simple averages across the countries in each group.'});
+  }
+  render();
+})();
+</script>
+</body>
+</html>

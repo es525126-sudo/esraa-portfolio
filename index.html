@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Esraa | Junior Data Analyst</title>
+<meta name="description" content="Junior Data Analyst building Power BI dashboards with Excel, Power Query, DAX and SQL.">
+<style>
+:root{--bg:#f4effc;--card:#ffffff;--line:#e0d6f2;--text:#2b2340;--mute:#6f6490;--a:#7c5cd6;--b:#c58bf2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:10;background:rgba(244,239,252,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+nav b{letter-spacing:.5px}
+nav ul{display:flex;gap:22px;list-style:none;font-size:14px;color:var(--mute)}
+nav ul a:hover{color:var(--a)}
+.hero{padding:90px 0 70px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:12px;letter-spacing:2px;color:var(--a);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+h1,h2,h3,nav b,.stat b{font-family:Georgia,'Times New Roman',serif}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.1;margin-bottom:16px}
+h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mute);font-size:18px;max-width:560px}
+.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line)}
+.btn.p{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0}
+.btn:hover{transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box,.stat,.proj{box-shadow:0 8px 24px rgba(124,92,214,.10)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px}
+.stat b{font-size:30px;display:block;color:var(--a)}
+.stat small{color:var(--mute)}
+section{padding:70px 0}
+.eyebrow{color:var(--a);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h2{font-size:clamp(26px,4vw,38px);margin:8px 0 12px}
+.sub{color:var(--mute);max-width:680px;margin-bottom:36px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px}
+.box small{color:var(--mute);display:block}
+.box h3{font-size:17px;margin:4px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.step{display:flex;gap:16px}
+.step i{font-style:normal;font-weight:700;color:var(--a);font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:13px;padding:5px 12px;border-radius:99px;background:#efe8fb;border:1px solid #ddd0f5;color:#5a3fb0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.filters{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.filters button{background:transparent;color:var(--mute);border:1px solid var(--line);padding:8px 18px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px}
+.filters button.on{background:var(--a);color:#fff;border-color:var(--a);font-weight:600}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:22px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:30px;overflow:hidden;transition:.25s}
+.proj:hover{transform:translateY(-4px);border-color:var(--a)}
+.proj img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:zoom-in;border-bottom:1px solid var(--line)}
+.proj .in{padding:20px}
+.proj h3{font-size:19px;margin-bottom:6px}
+.proj p{color:var(--mute);font-size:15px}
+.proj.hide{display:none}
+.work{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tl{border-left:2px solid var(--line);margin-left:6px}
+.tl div{padding:0 0 28px 24px;position:relative}
+.tl div:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--a)}
+.tl small{color:var(--a)}
+.tl h3{font-size:18px}
+.tl p{color:var(--mute);font-size:15px}
+.contact{text-align:center;background:linear-gradient(160deg,#ece3fb,#f8e6f6);border:1px solid var(--line);border-radius:24px;padding:60px 22px}
+.contact .btns{justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px}
+#lb{position:fixed;inset:0;background:rgba(30,20,50,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+#lb img{max-width:100%;max-height:100%;border-radius:10px}
+.rv{opacity:0;transform:translateY(24px);transition:.7s}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}nav{position:static}.proj,.box{break-inside:avoid}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:50px}nav ul{display:none}}
+</style>
+<style>.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:24px}.cg figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.cg img{width:100%;display:block;cursor:zoom-in}.cg figcaption{padding:12px 14px;font-size:14px;font-weight:600}</style>
+<style>.me{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:4px solid #fff;box-shadow:0 10px 30px rgba(124,92,214,.28);display:block;margin-bottom:18px}@media(max-width:800px){.me{width:112px;height:112px}}</style>
+<style>
+.hero{grid-template-columns:1.1fr 1fr;padding-bottom:30px}
+.statrow{grid-template-columns:repeat(4,1fr);margin-bottom:30px}
+.stage{position:relative;height:540px;display:flex;align-items:center;justify-content:center;isolation:isolate}
+.portrait{position:relative;z-index:2;width:min(360px,80%);height:480px;object-fit:cover;object-position:50% 20%;border-radius:190px 190px 28px 28px;border:5px solid #fff;box-shadow:0 24px 60px rgba(124,92,214,.35)}
+.bl{position:absolute;z-index:1;background:linear-gradient(135deg,var(--a),var(--b));opacity:.55;filter:blur(2px);animation:morph 9s ease-in-out infinite,drift 13s ease-in-out infinite}
+.b1{width:300px;height:300px;top:2%;left:4%}
+.b2{width:230px;height:230px;bottom:2%;right:2%;animation-delay:-3s,-5s;opacity:.4}
+.b3{width:150px;height:150px;top:8%;right:6%;animation-delay:-6s,-2s;opacity:.5}
+.dot{position:absolute;z-index:3;width:14px;height:14px;border-radius:50%;background:var(--a);opacity:.7;animation:float 6s ease-in-out infinite}
+.d1{top:12%;left:12%}.d2{top:30%;right:4%;width:10px;height:10px;animation-delay:-2s;background:var(--b)}.d3{bottom:16%;left:6%;animation-delay:-4s;width:18px;height:18px;opacity:.45}.d4{bottom:6%;right:26%;animation-delay:-1s;width:9px;height:9px}.d5{top:4%;left:46%;animation-delay:-3s;width:11px;height:11px;background:var(--b)}
+.ring{position:absolute;z-index:1;border:2px dashed var(--b);border-radius:50%;opacity:.55;animation:spin 28s linear infinite}
+.r1{width:420px;height:420px}.r2{width:500px;height:500px;animation-direction:reverse;animation-duration:40s;opacity:.3}
+@keyframes morph{0%,100%{border-radius:60% 40% 55% 45%/50% 60% 40% 50%}33%{border-radius:40% 60% 45% 55%/60% 40% 60% 40%}66%{border-radius:55% 45% 60% 40%/40% 55% 45% 60%}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,-22px) rotate(12deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.hero{grid-template-columns:1fr;gap:10px}.stage{height:420px;order:-1}.portrait{height:360px;width:min(280px,72%);border-radius:150px 150px 24px 24px}.b1{width:220px;height:220px}.b2{width:170px;height:170px}.r1{width:320px;height:320px}.r2{width:380px;height:380px}.statrow{grid-template-columns:1fr 1fr}.ring{animation-duration:50s}}
+@media(prefers-reduced-motion:reduce){.bl,.dot,.ring{animation:none!important}}
+</style>
+<style>
+#mb{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;align-items:center}
+#mb span{display:block;width:22px;height:2px;background:var(--ink,#2a2145);border-radius:2px;transition:.25s}
+#mb.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}#mb.open span:nth-child(2){opacity:0}#mb.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.cvb{border:1px solid var(--a);padding:7px 14px;border-radius:10px;color:var(--a)!important;font-weight:600}
+nav ul{gap:20px}
+section{scroll-margin-top:80px}
+@media(max-width:1000px){nav ul{gap:14px;font-size:14px}}
+@media(max-width:860px){#mb{display:flex}nav .wrap{position:relative}
+nav ul{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#faf7ff;border-bottom:1px solid var(--line);padding:8px 0 14px;box-shadow:0 18px 30px rgba(124,92,214,.12)}
+nav ul.show{display:flex!important}
+nav ul li{padding:0}nav ul li a{display:block;padding:14px 24px;font-size:16px}
+nav ul li.cvli{padding:8px 24px 0}.cvb{display:inline-block!important;padding:11px 18px!important}}
+</style>
+<style>
+.stage{align-items:flex-end}
+.stage picture{position:relative;z-index:2;display:block}
+.portrait{width:auto!important;max-width:100%;height:500px!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.stage .b1{top:6%}.stage .b2{bottom:10%}
+@media(max-width:800px){.portrait{height:390px!important}.stage{height:430px}}
+</style>
+<style>
+a.proj{display:block;color:inherit}
+.proj .open{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:var(--a)}
+.proj:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+</style>
+</head>
+<body>
+<style>.plat{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px}.plat span{font-weight:700;color:var(--ink,#2b2340);margin-right:6px}.plat a{padding:10px 20px;border-radius:99px;border:1px solid var(--a);color:var(--a);text-decoration:none;font-weight:600;background:#fff;transition:.2s}.plat a:hover{background:var(--a);color:#fff}.pv{margin-top:14px}.pv img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;cursor:zoom-in}.pv figcaption{font-size:13px;color:var(--mute);margin-top:6px}.tag{font-size:11px;font-weight:700;color:var(--a);background:#efe6ff;border-radius:99px;padding:3px 9px;vertical-align:middle;margin-left:4px}.pvw{position:relative;display:block}.pvw em{position:absolute;top:8px;left:8px;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:rgba(90,50,170,.85);border-radius:99px;padding:3px 10px}a.svc{padding:14px 14px 20px;display:block;;color:inherit;text-decoration:none;transition:.25s}a.svc:hover{transform:translateY(-4px);border-color:var(--a)}.simg{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:18px;margin-bottom:14px;border:1px solid var(--line)}.simg.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#d9c8fa,#f1e9ff);color:#6b45c9;font-weight:700;font-size:17px}a.svc h3{padding:0 6px}a.svc p,a.svc .go{padding:0 6px}a.svc p{color:var(--mute);font-size:15px;margin-top:6px}a.svc .go{display:block;margin-top:12px;font-weight:600;font-size:14px;color:var(--a)}.proj:target{outline:3px solid var(--a);outline-offset:3px}.proj,#projects,#work,#skills{scroll-margin-top:84px}html,body{overflow-x:hidden}.hero>*{min-width:0}@media(max-width:800px){.btn{padding:11px 18px}.projects{grid-template-columns:1fr}.steps,.skills,.work{grid-template-columns:1fr}}</style>
+<nav id="top"><div class="wrap"><b>Esraa<span style="color:var(--a)">.</span></b>
+<ul id="menu"><li><a href="#top">Home</a></li><li><a href="#about">About</a></li><li><a href="#path">Roadmap</a></li><li><a href="#skills">Technical Tools</a></li><li><a href="#projects">Things I've Built</a></li><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li><li class="cvli"><a class="cvb" href="assets/Esraa_Salah_CV.pdf" download>Download CV</a></li></ul>
+<button id="mb" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></nav>
+
+<div class="wrap">
+<header class="hero">
+ <div>
+  <span class="tag">HELLO, I'M ESRAA</span>
+  <h1>Turning data into <span>stories that make sense.</span></h1>
+  <p class="lead">Data Analyst building a practical path from Excel and Power Query to Power BI dashboards, SQL and GIS analysis.</p>
+  <div class="btns"><a class="btn p" href="#projects">View projects</a><a class="btn" href="assets/Esraa_Salah_CV.pdf" download>Download CV</a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+ <div class="stage" aria-hidden="false">
+  <span class="bl b1"></span><span class="bl b2"></span><span class="bl b3"></span>
+  <span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="dot d4"></span><span class="dot d5"></span>
+  <span class="ring r1"></span><span class="ring r2"></span>
+  <picture><source srcset="assets/esraa-cutout.webp" type="image/webp"><img class="portrait" src="assets/esraa-cutout.png" alt="Esraa Salah"></picture>
+ </div>
+</header>
+<div class="stats statrow">
+  <div class="stat"><b>2026</b><small>Started Data Analysis focus (DEPI)</small></div>
+  <div class="stat"><b>5</b><small>Dashboards built, live on their pages</small></div>
+  <div class="stat"><b>4</b><small>Core tools: Excel, Power BI, SQL, Python</small></div>
+  <div class="stat"><b>2</b><small>Languages: Arabic, English</small></div>
+</div>
+
+<section id="about" class="rv">
+ <span class="eyebrow">About</span>
+ <h2>Building toward Data Analysis</h2>
+ <p class="sub">My interest in data started during my training at a tourism and recruitment company. I updated the company website, managed content, handled data entry and organized CVs. Working with all that information showed me how much organized data matters, and how much I enjoy it. Today I am building my skills in Excel, Power BI, data cleaning, visualization and analysis, and I like finding patterns and trends that support better decisions.</p>
+ <div class="edu">
+  <div class="box"><small>University</small><h3>Damanhour University</h3><small>Faculty of Arts, Geography, 2022 to 2026</small></div>
+  <div class="box"><small>Current experience</small><h3>DEPI &amp; internship</h3><small>Administrative &amp; Digital Data Support Trainee, July 2026 to present</small></div>
+  <div class="box"><small>Focus</small><h3>Data Analysis</h3><small>Excel, Power BI, SQL, GIS</small></div>
+  <div class="box"><small>Languages</small><h3>Arabic, English</h3><small>Native, professional working</small></div>
+ </div>
+</section>
+
+<section id="path" class="rv">
+ <span class="eyebrow">Learning path</span>
+ <h2>The path I am building step by step</h2>
+ <p class="sub">A practical progression from clean data to dashboards that people can use.</p>
+ <div class="steps">
+  <div class="box step"><i>01</i><div><h3>Excel</h3><p class="sub" style="margin:0">Data entry, organizing and cleaning data, reports.</p></div></div>
+  <div class="box step"><i>02</i><div><h3>Power Query</h3><p class="sub" style="margin:0">Cleaning and preprocessing raw datasets.</p></div></div>
+  <div class="box step"><i>03</i><div><h3>Power BI &amp; DAX</h3><p class="sub" style="margin:0">Interactive dashboards and measures.</p></div></div>
+  <div class="box step"><i>04</i><div><h3>SQL Server</h3><p class="sub" style="margin:0">Databases and database design.</p></div></div>
+  <div class="box step"><i>05</i><div><h3>Python</h3><p class="sub" style="margin:0">Programming for analysis.</p></div></div>
+ </div>
+</section>
+
+<section id="skills" class="rv">
+ <span class="eyebrow">Toolbox</span>
+ <h2>Technical skills</h2>
+ <div class="skills" style="margin-top:24px">
+  <div class="box"><h3>Data Analysis</h3><div class="chips"><span class="chip">Microsoft Excel</span><span class="chip">Power BI</span><span class="chip">Power Query</span><span class="chip">Data Visualization</span></div></div>
+  <div class="box"><h3>Database &amp; Programming</h3><div class="chips"><span class="chip">SQL Server</span><span class="chip">Python</span><span class="chip">Database Design</span></div></div>
+  <div class="box"><h3>GIS</h3><div class="chips"><span class="chip">ArcGIS</span><span class="chip">NDVI</span><span class="chip">Spatial analysis</span></div></div>
+  <div class="box"><h3>Digital Tools</h3><div class="chips"><span class="chip">Word</span><span class="chip">PowerPoint</span><span class="chip">Content Management</span><span class="chip">Reporting</span></div></div>
+  <div class="box"><h3>Soft Skills</h3><div class="chips"><span class="chip">Communication</span><span class="chip">Problem Solving</span><span class="chip">Time Management</span><span class="chip">Teamwork</span></div></div>
+ </div>
+</section>
+
+<section id="projects" class="rv">
+ <span class="eyebrow">Projects</span>
+ <h2>Things I have built</h2>
+ <p class="sub">Power BI dashboards, rebuilt as pages you can use. Click a project and its dashboard opens live: change the filters and the numbers move, then read what it answers and download the Power BI file.</p>
+ <div class="filters"><button class="on" data-f="all">All</button><button data-f="sales">Business</button><button data-f="explore">Exploratory</button></div>
+ <div class="projects">
+  <a id="p-sales" class="proj" data-c="sales" href="projects/sales-overview/index.html"><img src="assets/sales-live.jpg" alt="Super Store sales overview dashboard" loading="lazy"><div class="in"><h3>Sales Overview</h3><p>Sales, shipping performance, regional trends and key business metrics.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span></div><span class="open">Open project &rarr;</span></div></a>
+  <a id="p-perf" class="proj" data-c="sales" href="projects/performance-operations/index.html"><img src="assets/perf-live.jpg" alt="Super Store performance and operations dashboard" loading="lazy"><div class="in"><h3>Performance &amp; Operations</h3><p>Profit margin, shipping delay by ship mode, top customers and order duration.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span><span class="chip">Power Query</span><span class="chip">DAX</span></div><span class="open">Open project &rarr;</span></div></a>
+  <a id="p-titanic" class="proj" data-c="explore" href="projects/titanic/index.html"><img src="assets/titanic.png" alt="Titanic survival dashboard" loading="lazy"><div class="in"><h3>Titanic Dashboard</h3><p>Passenger survival patterns across age groups, passenger classes, gender and embarkation points.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span></div><span class="open">Open project &rarr;</span></div></a>
+  <a id="p-health" class="proj" data-c="explore" href="projects/global-health/index.html"><img src="assets/health-live.jpg" alt="Global health dashboard" loading="lazy"><div class="in"><h3>Global Health Dynamics</h3><p>Global health trends, life expectancy and economic indicators across regions, development levels and demographics.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">Power Query</span></div><span class="open">Open project &rarr;</span></div></a>
+  <a id="p-travel" class="proj" data-c="sales" href="projects/travel-bop/index.html"><img src="assets/travel-live.jpg" alt="Travel balance and FDI dashboard" loading="lazy"><div class="in"><h3>Travel BOP &amp; Global FDI</h3><p>Travel receipts and spending for 20 countries against inward FDI by sector, 2022 to 2024. My page of the DEPI final project.</p><div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Data modelling</span></div><span class="open">Open project &rarr;</span></div></a>
+ </div>
+</section>
+
+<section id="certs" class="rv">
+ <span class="eyebrow">Certificates</span>
+ <h2>Learning backed by proof</h2>
+ <div class="edu" style="margin-top:24px">
+  <div class="box"><small>August 2026</small><h3>Junior Data Analyst Track</h3><small>Digital Egypt Pioneers Initiative (DEPI)</small></div>
+  <div class="box"><small>June 2026</small><h3>AI Literacy Certification</h3><small>MCIT &amp; Microsoft</small></div>
+ </div>
+ <span class="eyebrow" style="display:block;margin-top:50px">Timeline</span>
+ <h2>From 2022 to present</h2>
+ <div class="tl" style="margin-top:26px">
+  <div><small>2022 to 2026</small><h3>Geography degree</h3><p>Faculty of Arts, Damanhour University, with GIS and spatial analysis (ArcGIS, NDVI).</p></div>
+  <div><small>Tourism &amp; recruitment training</small><h3>Where data caught my interest</h3><p>Website updates, content management, data entry and organizing CVs.</p></div>
+  <div><small>2026</small><h3>Data Analysis</h3><p>Excel, Power Query, Power BI and DAX through the DEPI Junior Data Analyst track.</p></div>
+  <div><small>July 2026 to present</small><h3>Data support internship</h3><p>Administrative &amp; Digital Data Support Trainee.</p></div>
+ </div>
+</section>
+
+<section id="work" class="rv">
+ <span class="eyebrow">Experience</span>
+ <h2>Earlier experience</h2>
+ <div class="tl" style="margin-top:26px">
+  <div><small>Platform Operations</small><h3>Digital platforms and content</h3><p>Handled digital platform procedures, such as the Musaned platform, and kept digital content updated to keep performance optimal.</p></div>
+  <div><small>Client Support</small><h3>Operational and administrative support</h3><p>Resolved client inquiries through systematic record review.</p></div>
+ </div>
+</section>
+
+<section id="certifications" class="rv">
+ <span class="eyebrow">Certificates</span>
+ <h2>Certifications</h2>
+ <div class="cg">
+  <figure><img src="assets/IBM-Data-Fundamentals-Certificate.jpg" alt="IBM SkillsBuild Data Fundamentals certificate"><figcaption>Data Fundamentals, Sep 2026 (IBM SkillsBuild) <a href="https://www.credly.com/badges/bf3e35de-fcb0-4be9-9305-63dc1c058d6c" target="_blank" rel="noopener" style="font-weight:500;color:var(--a)">Verify</a></figcaption></figure>
+  <figure><img src="assets/cert-software-house.jpg" alt="Software House Simulation Workshop certificate"><figcaption>Software House Simulation Workshop, Oct 2026 (MCIT, Digital Egypt Pioneers)</figcaption></figure>
+  <figure><img src="assets/cert-ai-literacy.jpg" alt="AI Literacy certificate of completion"><figcaption>AI Literacy, June 2026 (MCIT and Microsoft, AI Empower Yourself)</figcaption></figure>
+ </div>
+</section>
+
+<section id="platforms" class="rv" style="padding-bottom:0"><div class="plat"><span>Hire me / See my work on</span><a href="https://mostaql.com/u/esraasalah8097" target="_blank" rel="noopener">Mostaql</a><a href="https://khamsat.com/user/esraasalah8097" target="_blank" rel="noopener">Khamsat</a><a href="https://www.upwork.com/freelancers/~017f1b9a02f4421736" target="_blank" rel="noopener">Upwork</a><a href="https://nafezly.com/u/esraasalah8097" target="_blank" rel="noopener">Nafezly</a></div>
+</section>
+
+<section id="contact" class="rv">
+ <div class="contact">
+  <span class="eyebrow">Contact</span>
+  <h2>Let's build something with data.</h2>
+  <p class="sub" style="margin:0 auto 26px">Open to junior data analyst opportunities, internships and collaboration.</p>
+  <div class="btns">
+   <a class="btn p" href="mailto:es525126@gmail.com">Email</a>
+   <a class="btn" href="https://www.linkedin.com/in/esraa-salah-950736331" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="tel:+201013462074">01013462074</a>
+  </div>
+ </div>
+</section>
+</div>
+<footer>&copy; 2026 Esraa. Data Analyst portfolio.</footer>
+<div id="lb"><img alt=""></div>
+<script>
+const bs=document.querySelectorAll('.filters button'),ps=document.querySelectorAll('.proj');
+bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ ps.forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f))});
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.cg img').forEach(i=>i.onclick=e=>{li.src=e.target.src;lb.style.display='flex'});
+lb.onclick=()=>lb.style.display='none';
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(s=>io.observe(s));
+document.querySelectorAll("a.svc").forEach(function(l){l.addEventListener("click",function(){var all=document.querySelector(".filters button[data-f=all]");if(all)all.click()})});
+</script>
+<script>(function(){var b=document.getElementById('mb'),m=document.getElementById('menu');function c(){m.classList.remove('show');b.classList.remove('open');b.setAttribute('aria-expanded','false')}b.onclick=function(){var o=m.classList.toggle('show');b.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',c)});window.addEventListener('resize',function(){if(innerWidth>860)c()})})();</script>
+</body>
+</html>
